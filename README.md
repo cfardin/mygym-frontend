@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# MyGym
 
-## Getting Started
+MyGym is a fitness-class and trainer community frontend backed by the supplied Express API. It includes public class and community browsing, direct bookings, favorites, threaded discussion, role-aware member/trainer/admin dashboards, notifications, and Imgbb image uploads.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 App Router and React 19 (JavaScript/JSX)
+- Tailwind CSS 4 with a custom DaisyUI 5 MyGym theme
+- Axios with credentialed HTTP-only-cookie requests
+- SWR for remote data and Recharts for dashboard visualizations
+- React Hot Toast and Lucide icons
+
+## Requirements
+
+- Node.js compatible with Next.js 16
+- pnpm
+- The separately deployed MyGym Express API
+
+## Environment
+
+Copy `.env.example` to `.env.local` for local development, then set:
+
+- `NEXT_PUBLIC_API_URL`: Express API origin including its `/api` prefix (for example, `http://localhost:5000/api` locally). For a deployed frontend, use the deployed API URL, not localhost.
+- `NEXT_PUBLIC_IMGBB_API_KEY`: Imgbb upload key used by the browser for class, forum, and profile images. This is a public browser key; restrict it in Imgbb if possible.
+- `MONGODB_URI`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `NEXT_PUBLIC_BETTER_AUTH_URL`: Better Auth configuration sharing the backend's `mygym_db` MongoDB database.
+
+Authentication uses Better Auth (`/api/auth/*`) for Email/Password (and optional Google OAuth), and exchanges the signed-in email with `POST /api/jwt` on the Express API so Axios continues sending HTTP-only cookies with `withCredentials: true`.
+
+## Development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Production build
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```bash
+pnpm build
+pnpm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Backend configuration
 
-## Learn More
+The frontend expects the routes and payloads in the supplied API contract. Configure the Express API CORS allowlist to include each frontend origin, set `Access-Control-Allow-Credentials: true`, and use secure, HTTP-only cookies with a `SameSite`/domain policy appropriate for the frontend and API origins. Do not use `*` as the credentialed CORS origin. API authorization must be enforced server-side for every protected read and mutation; frontend role checks are only presentation controls.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Direct payment-gateway functionality is intentionally not included.
