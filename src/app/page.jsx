@@ -16,6 +16,7 @@ import ClassCard from "@/components/ClassCard";
 import PostCard from "@/components/PostCard";
 import { SiteFooter, SiteHeader } from "@/components/SiteShell";
 import HeroBanner from "@/components/HeroBanner";
+import Classes from "@/components/FeaturedClasses";
 
 const fetcher = (url) => api.get(url).then(getPayload);
 const categoryIcons = [
@@ -55,52 +56,13 @@ export default function HomePage() {
         <>
             <SiteHeader />
             <main>
+
+                {/* hero section */}
                 <HeroBanner></HeroBanner>
-                {/* <section className="home-hero">
-                    <img
-                        src="/mygym-hero.png"
-                        alt="Athlete building strength in a modern gym"
-                        className="hero-image"
-                    />
-                    <div className="hero-content">
-                        <div className="hero-copy">
-                            <div className="hero-kicker">
-                                <span className="kicker-line" /> TRAIN WITH
-                                PURPOSE
-                            </div>
-                            <h1 className="hero-title">
-                                BUILD YOUR STRENGTH.
-                                <br />
-                                <span>TRANSFORM</span> YOUR LIFE.
-                            </h1>
-                            <p className="hero-description">
-                                Discover professional fitness classes, learn
-                                from expert trainers, and become part of a
-                                supportive fitness community.
-                            </p>
-                            <div className="hero-actions">
-                                <Link
-                                    href="/classes"
-                                    className="btn button button-lime"
-                                >
-                                    Explore classes <ArrowRight size={16} />
-                                </Link>
-                                <Link
-                                    href="/register"
-                                    className="btn button button-outline"
-                                >
-                                    Join MyGym
-                                </Link>
-                            </div>
-                            <div className="hero-note">
-                                <span>
-                                    A stronger you starts with showing up.
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                </section> */}
-                <section className="section" aria-labelledby="featured-classes">
+
+                {/* classes section */}
+                <Classes></Classes>
+                {/* <section className="section" aria-labelledby="featured-classes">
                     <div className="section-inner">
                         <div className="section-heading">
                             <div>
@@ -161,7 +123,7 @@ export default function HomePage() {
                             </div>
                         )}
                     </div>
-                </section>
+                </section> */}
                 <section className="section category-section">
                     <div className="section-inner">
                         <p className="eyebrow">TRAIN YOUR WAY</p>
