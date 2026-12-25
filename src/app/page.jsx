@@ -12,12 +12,13 @@ import {
 } from "lucide-react";
 import useSWR from "swr";
 import api, { getErrorMessage, getPayload } from "@/lib/api";
-import ClassCard from "@/components/ClassCard";
 import PostCard from "@/components/PostCard";
 import { SiteFooter, SiteHeader } from "@/components/SiteShell";
 import HeroBanner from "@/components/HeroBanner";
 import Classes from "@/components/FeaturedClasses";
 import BMICalculator from "@/components/BMICalculator";
+import CategorySection from "@/components/CategorySection";
+import GymFeatures from "@/components/GymSection";
 
 const fetcher = (url) => api.get(url).then(getPayload);
 const categoryIcons = [
@@ -46,13 +47,8 @@ export default function HomePage() {
     } = useSWR("/posts/latest", fetcher, { shouldRetryOnError: false });
     const {
         data: categoryResponse,
-        error: categoryError,
-        isLoading: categoryLoading,
-        mutate: retryCategories,
     } = useSWR("/categories", fetcher, { shouldRetryOnError: false });
-    const classes = collection(classResponse, "classes");
     const posts = collection(postResponse, "posts");
-    const categories = collection(categoryResponse, "categories");
     return (
         <>
             <SiteHeader />
@@ -66,115 +62,16 @@ export default function HomePage() {
 
                 {/* Bmi calculator */}
                 <BMICalculator></BMICalculator>
-                <section className="section category-section">
-                    <div className="section-inner">
-                        <p className="eyebrow">TRAIN YOUR WAY</p>
-                        <div className="section-heading">
-                            <h2 className="section-title">
-                                A good fit for every goal.
-                            </h2>
-                            <span className="muted small">
-                                Find your rhythm, build your routine.
-                            </span>
-                        </div>
-                        {categoryError ? (
-                            <div className="error-state" role="alert">
-                                Categories couldn&apos;t load.{" "}
-                                {getErrorMessage(categoryError)}{" "}
-                                <button
-                                    type="button"
-                                    className="btn button button-outline button-small"
-                                    onClick={() => retryCategories()}
-                                >
-                                    Try again
-                                </button>
-                            </div>
-                        ) : categoryLoading ? (
-                            <div className="loading-state" aria-busy="true">
-                                <span
-                                    className="loading loading-spinner"
-                                    aria-hidden="true"
-                                />
-                                Loading categories…
-                            </div>
-                        ) : categories.length ? (
-                            <div className="category-grid">
-                                {categories
-                                    .slice(0, 6)
-                                    .map((category, index) => {
-                                        const name =
-                                            typeof category === "string"
-                                                ? category
-                                                : category.name ||
-                                                  category.title;
-                                        const Icon =
-                                            categoryIcons[
-                                                index % categoryIcons.length
-                                            ];
-                                        return (
-                                            <Link
-                                                href={`/classes?category=${encodeURIComponent(name)}`}
-                                                className="category-tile"
-                                                key={
-                                                    category._id ||
-                                                    category.id ||
-                                                    name
-                                                }
-                                            >
-                                                <Icon
-                                                    className="category-icon"
-                                                    size={20}
-                                                />
-                                                <strong>{name}</strong>
-                                            </Link>
-                                        );
-                                    })}
-                            </div>
-                        ) : (
-                            <div className="empty-state">
-                                <p>No class categories are available yet.</p>
-                            </div>
-                        )}
-                    </div>
-                </section>
-                <section className="section">
-                    <div className="section-inner">
-                        <p className="eyebrow">THE MYGYM DIFFERENCE</p>
-                        <h2 className="section-title">
-                            More than a place to work out.
-                        </h2>
-                        <div className="benefit-grid">
-                            {[
-                                [
-                                    "Expert trainers",
-                                    "Learn from coaches who meet you where you are.",
-                                    Users,
-                                ],
-                                [
-                                    "Classes that click",
-                                    "Thoughtful sessions that fit real goals and busy lives.",
-                                    Dumbbell,
-                                ],
-                                [
-                                    "A real community",
-                                    "Find encouragement, share progress, and keep showing up.",
-                                    HeartPulse,
-                                ],
-                                [
-                                    "Progress that lasts",
-                                    "Build habits that grow with you, one session at a time.",
-                                    Sparkles,
-                                ],
-                            ].map(([title, copy, Icon]) => (
-                                <article className="benefit" key={title}>
-                                    <Icon className="benefit-icon" size={22} />
-                                    <h3>{title}</h3>
-                                    <p>{copy}</p>
-                                </article>
-                            ))}
-                        </div>
-                    </div>
-                </section>
+
+                {/* category section */}
+                <CategorySection></CategorySection>
+            
+         
+                {/* gym features */}
+                <GymFeatures></GymFeatures>
+
+
+
                 <section
                     className="section"
                     style={{ paddingTop: 20 }}
