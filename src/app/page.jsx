@@ -15,6 +15,7 @@ import api, { getErrorMessage, getPayload } from "@/lib/api";
 import ClassCard from "@/components/ClassCard";
 import PostCard from "@/components/PostCard";
 import { SiteFooter, SiteHeader } from "@/components/SiteShell";
+import HeroBanner from "@/components/HeroBanner";
 
 const fetcher = (url) => api.get(url).then(getPayload);
 const categoryIcons = [
@@ -54,7 +55,8 @@ export default function HomePage() {
         <>
             <SiteHeader />
             <main>
-                <section className="home-hero">
+                <HeroBanner></HeroBanner>
+                {/* <section className="home-hero">
                     <img
                         src="/mygym-hero.png"
                         alt="Athlete building strength in a modern gym"
@@ -97,7 +99,7 @@ export default function HomePage() {
                             </div>
                         </div>
                     </div>
-                </section>
+                </section> */}
                 <section className="section" aria-labelledby="featured-classes">
                     <div className="section-inner">
                         <div className="section-heading">
