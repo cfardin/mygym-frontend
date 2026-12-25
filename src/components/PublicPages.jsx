@@ -8,9 +8,9 @@ import toast from 'react-hot-toast'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Heart, HeartPulse, MessageCircle, ThumbsDown, ThumbsUp, Users } from 'lucide-react'
 import api, { getErrorMessage, getPayload } from '@/lib/api'
 import { useAuth } from '@/contexts/AuthContext'
-import { SiteFooter, SiteHeader } from '@/components/SiteShell'
-import ClassCard from '@/components/ClassCard'
-import PostCard from '@/components/PostCard'
+import { SiteFooter, SiteHeader } from '@/src/components/SiteShell'
+import ClassCard from '@/src/components/ClassCard'
+import PostCard from '@/src/components/PostCard'
 
 const fetcher = (url) => api.get(url).then(getPayload)
 const listOf = (data, key) => Array.isArray(data) ? data : data?.[key] || []

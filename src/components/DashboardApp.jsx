@@ -10,8 +10,8 @@ import { Activity, ArrowUpRight, BookOpen, ChevronRight, ClipboardList, Dumbbell
 import api, { getErrorMessage, getPayload } from '@/lib/api'
 import { uploadImage } from '@/lib/image-upload'
 import { useAuth } from '@/contexts/AuthContext'
-import { SiteHeader, useNotifications } from '@/components/SiteShell'
-import ClassCard from '@/components/ClassCard'
+import { SiteHeader, useNotifications } from '@/src/components/SiteShell'
+import ClassCard from '@/src/components/ClassCard'
 
 const fetcher = (url) => api.get(url).then(getPayload)
 const items = (data, key) => Array.isArray(data) ? data : data?.[key] || []

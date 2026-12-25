@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import useSWR from "swr";
 import api, { getErrorMessage, getPayload } from "@/lib/api";
-import ClassCard from "@/components/ClassCard";
+import ClassCard from "@/src/components/ClassCard";
 
 const fetcher = (url) => api.get(url).then(getPayload);
 

@@ -1,2 +1,2 @@
-import { ClassesPage } from '@/components/PublicPages'
+import { ClassesPage } from '@/src/components/PublicPages'
 export default function Page() { return <ClassesPage /> }
